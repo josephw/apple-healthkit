@@ -39,8 +39,8 @@ for w in workouts:
     previous_lap_start = None
 
     for e in w.findall("WorkoutEvent[@type='HKWorkoutEventTypeLap']"):
-        style = e.find("MetadataEntry[@key='HKSwimmingStrokeStyle']").get(
-            "value"
+        style = str(
+            e.find("MetadataEntry[@key='HKSwimmingStrokeStyle']").get("value")
         )  # /@value")
         styles.add(style)
 
