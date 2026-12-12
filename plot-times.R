@@ -9,6 +9,7 @@ d |>
   mutate(month = format(floor_date(date, unit = "month")), format = "%Y-%m") |>
   ggplot(aes(x = factor(month), y = seconds)) +
   geom_boxplot() +
+  scale_y_time() + ylab("Time") +
   xlab("") -> g
 
 print(g)
